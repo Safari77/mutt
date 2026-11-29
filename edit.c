@@ -164,7 +164,7 @@ be_include_messages(char *msg, char **buf, int *bufmax, int *buflen,
       if (Attribution)
       {
         locale_t old_loc = uselocale(loc_time_attribution);
-        mutt_make_string(tmp, sizeof(tmp) - 1, Attribution, Context, Context->hdrs[n]);
+        mutt_make_data_hdrfmt_string(tmp, sizeof(tmp) - 1, Attribution, Context, Context->hdrs[n], 0);
         uselocale(old_loc);
         strcat(tmp, "\n");     /* __STRCAT_CHECKED__ */
       }

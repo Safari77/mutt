@@ -347,7 +347,7 @@ void mutt_forward_intro(CONTEXT *ctx, HEADER *cur, FILE *fp)
   if (ForwardAttrIntro)
   {
     locale_t old_loc = uselocale(loc_time_attribution);
-    mutt_make_string(buffer, sizeof(buffer), ForwardAttrIntro, ctx, cur);
+    mutt_make_data_hdrfmt_string(buffer, sizeof(buffer), ForwardAttrIntro, ctx, cur, 0);
     uselocale(old_loc);
     fputs(buffer, fp);
     fputs("\n\n", fp);
@@ -361,7 +361,7 @@ void mutt_forward_trailer(CONTEXT *ctx, HEADER *cur, FILE *fp)
   if (ForwardAttrTrailer)
   {
     locale_t old_loc = uselocale(loc_time_attribution);
-    mutt_make_string(buffer, sizeof(buffer), ForwardAttrTrailer, ctx, cur);
+    mutt_make_data_hdrfmt_string(buffer, sizeof(buffer), ForwardAttrTrailer, ctx, cur, 0);
     uselocale(old_loc);
     fputc('\n', fp);
     fputs(buffer, fp);
@@ -519,7 +519,7 @@ void mutt_make_attribution(CONTEXT *ctx, HEADER *cur, FILE *out)
   if (Attribution)
   {
     locale_t old_loc = uselocale(loc_time_attribution);
-    mutt_make_string(buffer, sizeof(buffer), Attribution, ctx, cur);
+    mutt_make_data_hdrfmt_string(buffer, sizeof(buffer), Attribution, ctx, cur, 0);
     uselocale(old_loc);
     fputs(buffer, out);
     fputc('\n', out);
@@ -531,7 +531,7 @@ void mutt_make_post_indent(CONTEXT *ctx, HEADER *cur, FILE *out)
   char buffer[STRING];
   if (PostIndentString)
   {
-    mutt_make_string(buffer, sizeof(buffer), PostIndentString, ctx, cur);
+    mutt_make_data_hdrfmt_string(buffer, sizeof(buffer), PostIndentString, ctx, cur, 0);
     fputs(buffer, out);
     fputc('\n', out);
   }
@@ -757,7 +757,7 @@ void mutt_make_forward_subject(ENVELOPE *env, CONTEXT *ctx, HEADER *cur)
   char buffer[STRING];
 
   /* set the default subject for the message. */
-  mutt_make_string(buffer, sizeof(buffer), NONULL(ForwFmt), ctx, cur);
+  mutt_make_data_hdrfmt_string(buffer, sizeof(buffer), NONULL(ForwFmt), ctx, cur, 0);
   mutt_str_replace(&env->subject, buffer);
 }
 
