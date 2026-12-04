@@ -1940,6 +1940,8 @@ void mutt_FormatString(char *dest,             /* output buffer */
         int pl, pw;
         if ((pl = mutt_charlen(src, &pw)) <= 0)
           pl = pw = 1;
+        else if (pw <= 0)
+          pw = 1;
 
         /* see if there's room to add content, else ignore */
         if ((col < cols && wlen < destlen) || soft)
@@ -2014,6 +2016,8 @@ void mutt_FormatString(char *dest,             /* output buffer */
         int pl, pw, c;
         if ((pl = mutt_charlen(src, &pw)) <= 0)
           pl = pw = 1;
+        else if (pw <= 0)
+          pw = 1;
 
         /* see if there's room to add content, else ignore */
         if (col < cols && wlen < destlen)
@@ -2109,6 +2113,8 @@ void mutt_FormatString(char *dest,             /* output buffer */
       /* in case of error, simply copy byte */
       if ((tmp = mutt_charlen(src, &w)) < 0)
         tmp = w = 1;
+      else if (w < 0)
+        w = 1;
 
       if (!tmp || (wlen + tmp > destlen))
         break;
