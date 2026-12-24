@@ -1039,6 +1039,7 @@ void mutt_free_envelope(ENVELOPE **p)
   rfc822_free_address(&(*p)->sender);
   rfc822_free_address(&(*p)->reply_to);
   rfc822_free_address(&(*p)->mail_followup_to);
+  rfc822_free_address(&(*p)->delivered_to);
 
   FREE(&(*p)->list_post);
 
@@ -1079,6 +1080,7 @@ void mutt_merge_envelopes(ENVELOPE *base, ENVELOPE **extra)
   MOVE_ELEM(sender);
   MOVE_ELEM(reply_to);
   MOVE_ELEM(mail_followup_to);
+  MOVE_ELEM(delivered_to);
   MOVE_ELEM(list_post);
   MOVE_ELEM(message_id);
   MOVE_ELEM(supersedes);
