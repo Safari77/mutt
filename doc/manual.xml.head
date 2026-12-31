@@ -2041,8 +2041,8 @@ See also the <link linkend="postpone">$postpone</link> quad-option.
 
 <para>
 Mutt supports encrypting and signing emails when used interactively.
-In batch mode, cryptographic operations are disabled, so these options
-can't be used to sign an email sent via a cron job, for instance.
+In batch mode, cryptographic operations can be enabled via the
+<literal>-C</literal> command-line argument; see below for more details.
 </para>
 
 <para>
@@ -2078,6 +2078,18 @@ To use GPGME instead, simply ensure the option is enabled in your .muttrc:
 <screen>
 set crypt_use_gpgme
 </screen>
+
+<para>
+In batch mode, the <literal>-C</literal> command-line argument can be specified
+to enable cryptographic operations.
+This should combined with the
+<link linkend="crypt-autosign">$crypt_autosign</link> or
+<link linkend="crypt-autoencrypt">$crypt_autoencrypt</link>
+configuration options to enable automatic signing or encryption.
+Signing requires using an <literal>agent</literal> to prompt for and
+cache your passphrase.  Encryption requires a single strong, valid
+key for each recipient in your keyring.
+</para>
 
 <sect2 id="enc-pgp">
 <title>OpenPGP Configuration</title>
@@ -11364,6 +11376,7 @@ mailboxes and to send messages from the command line as well.
 <row><entry>-a</entry><entry>attach a file to a message</entry></row>
 <row><entry>-b</entry><entry>specify a blind carbon-copy (BCC) address</entry></row>
 <row><entry>-c</entry><entry>specify a carbon-copy (Cc) address</entry></row>
+<row><entry>-C</entry><entry>enable cryptographic operations in batch mode</entry></row>
 <row><entry>-d</entry><entry>log debugging output to ~/.muttdebug0 if
 mutt was compiled with +DEBUG; it can range from -5 to 5 and affects
 verbosity. A value of 0 disables debugging. A value less than zero
